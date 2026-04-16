@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50q on chapter 1 DSA</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; color: #222; }
+
+  .page-header {
+    background: #fff;
+    border-bottom: 3px solid #222;
+    text-align: center;
+    padding: 22px 16px 14px;
+  }
+  .page-header h1 { font-size: 1.5rem; font-weight: 800; }
+  .page-header h2 { font-size: 1.15rem; font-weight: 700; margin-top: 4px; }
+  .page-header p  { font-size: 0.95rem; color: #555; margin-top: 4px; }
+
+  .score-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: #1a1a2e; color: #fff;
+    display: flex; align-items: center; justify-content: center; gap: 24px;
+    padding: 10px 16px; font-size: 1rem; font-weight: 600;
+  }
+  .score-bar span { font-size: 1.25rem; font-weight: 800; color: #4ecca3; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 24px 16px 40px; }
+
+  .question-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    border-left: 5px solid #ddd;
+    transition: border-color 0.3s;
+  }
+  .question-card.correct  { border-left-color: #22c55e; }
+  .question-card.wrong    { border-left-color: #ef4444; }
+
+  .q-number { font-size: 0.78rem; font-weight: 700; color: #888; text-transform: uppercase; margin-bottom: 6px; }
+  .q-text   { font-size: 1rem; font-weight: 600; line-height: 1.55; margin-bottom: 14px; }
+
+  pre, code {
+    font-family: 'Courier New', monospace;
+    font-size: 0.87rem;
+    background: #f0f2f5;
+    border-radius: 6px;
+    padding: 10px 14px;
+    display: block;
+    margin: 10px 0 14px;
+    white-space: pre-wrap;
+    line-height: 1.5;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-label {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 2px solid #e2e8f0;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.15s, border-color 0.15s;
+    background: #fafafa;
+  }
+  .option-label:hover { border-color: #94a3b8; background: #f1f5f9; }
+  .option-label input[type="radio"] { margin-top: 2px; accent-color: #3b82f6; flex-shrink: 0; }
+
+  .option-label.selected-correct { background: #dcfce7; border-color: #22c55e; font-weight: 600; }
+  .option-label.selected-wrong   { background: #fee2e2; border-color: #ef4444; }
+  .option-label.reveal-correct   { background: #dcfce7; border-color: #22c55e; font-weight: 600; }
+
+  .feedback {
+    margin-top: 10px; padding: 8px 12px; border-radius: 6px;
+    font-size: 0.9rem; font-weight: 600; display: none;
+  }
+  .feedback.correct { display: block; background: #dcfce7; color: #15803d; }
+  .feedback.wrong   { display: block; background: #fee2e2; color: #b91c1c; }
+
+  .page-footer {
+    text-align: center;
+    background: #fff;
+    border-top: 3px solid #222;
+    padding: 18px 16px;
+    font-size: 1rem;
+    margin-top: 20px;
+  }
+  .page-footer p { margin: 4px 0; }
+
+  .btn-reset {
+    display: block; margin: 0 auto 32px;
+    padding: 12px 36px; background: #1a1a2e; color: #fff;
+    border: none; border-radius: 8px; font-size: 1rem; cursor: pointer;
+    font-weight: 700; letter-spacing: 0.5px;
+  }
+  .btn-reset:hover { background: #2d2d5e; }
+
+  @media(max-width:600px){ .option-label { font-size: 0.88rem; } }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>50q on chapter 1 DSA</h1>
+  <h2>By : Eng / Moataz</h2>
+  <p>Data Structures &amp; Algorithms</p>
+</div>
+
+<div class="score-bar">
+  Score: <span id="score">0</span> / <span id="total">0</span> &nbsp;|&nbsp; Answered: <span id="answered">0</span> / 51
+</div>
+
+<div class="container">
+
+<!-- Q1 -->
+<div class="question-card" id="qc1">
+  <div class="q-number">Question 1</div>
+  <div class="q-text">Which of the following strictly guarantees that an algorithm will terminate after a specified number of steps for all possible test cases?</div>
+  <div class="options" id="q1">
+    <label class="option-label"><input type="radio" name="q1" value="A"> A. Definiteness</label>
+    <label class="option-label"><input type="radio" name="q1" value="B"> B. Finiteness</label>
+    <label class="option-label"><input type="radio" name="q1" value="C"> C. Time Complexity</label>
+    <label class="option-label"><input type="radio" name="q1" value="D"> D. Space Complexity</label>
+  </div>
+  <div class="feedback" id="fb1"></div>
+</div>
+
+<!-- Q2 -->
+<div class="question-card" id="qc2">
+  <div class="q-number">Question 2</div>
+  <div class="q-text">What is the primary advantage of a Hash Map over a standard Array when searching for a specific element?</div>
+  <div class="options" id="q2">
+    <label class="option-label"><input type="radio" name="q2" value="A"> A. It always uses contiguous memory allocation.</label>
+    <label class="option-label"><input type="radio" name="q2" value="B"> B. It inherently keeps all elements perfectly sorted.</label>
+    <label class="option-label"><input type="radio" name="q2" value="C"> C. It utilizes a hash function to compute a direct index, often achieving O(1) lookup time.</label>
+    <label class="option-label"><input type="radio" name="q2" value="D"> D. It avoids using any extra memory spaces or pointers.</label>
+  </div>
+  <div class="feedback" id="fb2"></div>
+</div>
+
+<!-- Q3 -->
+<div class="question-card" id="qc3">
+  <div class="q-number">Question 3</div>
+  <div class="q-text">Which data structure is best suited to implement the "Undo" feature in a text editor?</div>
+  <div class="options" id="q3">
+    <label class="option-label"><input type="radio" name="q3" value="A"> A. Queue</label>
+    <label class="option-label"><input type="radio" name="q3" value="B"> B. Tree</label>
+    <label class="option-label"><input type="radio" name="q3" value="C"> C. Linked List</label>
+    <label class="option-label"><input type="radio" name="q3" value="D"> D. Stack</label>
+  </div>
+  <div class="feedback" id="fb3"></div>
+</div>
+
+<!-- Q4 -->
+<div class="question-card" id="qc4">
+  <div class="q-number">Question 4</div>
+  <div class="q-text">Unlike an Array, a Linked List...</div>
+  <div class="options" id="q4">
+    <label class="option-label"><input type="radio" name="q4" value="A"> A. Provides O(1) direct access to its elements based on their index.</label>
+    <label class="option-label"><input type="radio" name="q4" value="B"> B. Stores data in non-contiguous memory locations allocated wherever there is free space.</label>
+    <label class="option-label"><input type="radio" name="q4" value="C"> C. Requires all elements to be shifted when a new element is appended at the very end.</label>
+    <label class="option-label"><input type="radio" name="q4" value="D"> D. Is classified as a primitive data structure.</label>
+  </div>
+  <div class="feedback" id="fb4"></div>
+</div>
+
+<!-- Q5 -->
+<div class="question-card" id="qc5">
+  <div class="q-number">Question 5</div>
+  <div class="q-text">When analyzing time complexity using Big-O notation, which rule is applied to the expression O(n² + n log n + 500)?</div>
+  <div class="options" id="q5">
+    <label class="option-label"><input type="radio" name="q5" value="A"> A. Constant factors are multiplied by the highest term.</label>
+    <label class="option-label"><input type="radio" name="q5" value="B"> B. The growth rate is determined by the fastest-growing term, making it O(n²).</label>
+    <label class="option-label"><input type="radio" name="q5" value="C"> C. The sum of terms forces the complexity to become exponential O(2^n).</label>
+    <label class="option-label"><input type="radio" name="q5" value="D"> D. The logarithmic term dominates, making it O(n log n).</label>
+  </div>
+  <div class="feedback" id="fb5"></div>
+</div>
+
+<!-- Q6 -->
+<div class="question-card" id="qc6">
+  <div class="q-number">Question 6</div>
+  <div class="q-text">Which data structure operates strictly on the First-In, First-Out (FIFO) principle?</div>
+  <div class="options" id="q6">
+    <label class="option-label"><input type="radio" name="q6" value="A"> A. Queue</label>
+    <label class="option-label"><input type="radio" name="q6" value="B"> B. Stack</label>
+    <label class="option-label"><input type="radio" name="q6" value="C"> C. Tree</label>
+    <label class="option-label"><input type="radio" name="q6" value="D"> D. Graph</label>
+  </div>
+  <div class="feedback" id="fb6"></div>
+</div>
+
+<!-- Q7 -->
+<div class="question-card" id="qc7">
+  <div class="q-number">Question 7</div>
+  <div class="q-text">How does a Tree fundamentally differ from a Graph?</div>
+  <div class="options" id="q7">
+    <label class="option-label"><input type="radio" name="q7" value="A"> A. A Tree can contain cycles, while a Graph cannot.</label>
+    <label class="option-label"><input type="radio" name="q7" value="B"> B. A Graph is linear, whereas a Tree is non-linear.</label>
+    <label class="option-label"><input type="radio" name="q7" value="C"> C. A Tree is a hierarchical structure that cannot contain cycles, whereas a Graph can have cycles.</label>
+    <label class="option-label"><input type="radio" name="q7" value="D"> D. A Tree only stores integers, while a Graph can store multiple data types.</label>
+  </div>
+  <div class="feedback" id="fb7"></div>
+</div>
+
+<!-- Q8 -->
+<div class="question-card" id="qc8">
+  <div class="q-number">Question 8</div>
+  <div class="q-text">Which of the following pseudocode segments correctly represents the swapping condition in Bubble Sort (for ascending order)?</div>
+  <div class="options" id="q8">
+    <label class="option-label"><input type="radio" name="q8" value="A"> A. <code>if (A[j] &lt; A[j+1]) then swap(A[j], A[j+1])</code></label>
+    <label class="option-label"><input type="radio" name="q8" value="B"> B. <code>if (A[i] &gt; A[j]) then swap(A[i], A[j])</code></label>
+    <label class="option-label"><input type="radio" name="q8" value="C"> C. <code>if (A[j] &gt; A[j+1]) then swap(A[j], A[j+1])</code></label>
+    <label class="option-label"><input type="radio" name="q8" value="D"> D. <code>if (A[i] == A[j+1]) then swap(A[i], A[j])</code></label>
+  </div>
+  <div class="feedback" id="fb8"></div>
+</div>
+
+<!-- Q9 -->
+<div class="question-card" id="qc9">
+  <div class="q-number">Question 9</div>
+  <div class="q-text">In a Binary Search implementation, if the target key is LESS than the middle element, which of the following operations correctly updates the search bounds?</div>
+  <div class="options" id="q9">
+    <label class="option-label"><input type="radio" name="q9" value="A"> A. <code>low = mid + 1</code></label>
+    <label class="option-label"><input type="radio" name="q9" value="B"> B. <code>high = mid − 1</code></label>
+    <label class="option-label"><input type="radio" name="q9" value="C"> C. <code>high = mid + 1</code></label>
+    <label class="option-label"><input type="radio" name="q9" value="D"> D. <code>low = mid − 1</code></label>
+  </div>
+  <div class="feedback" id="fb9"></div>
+</div>
+
+<!-- Q10 -->
+<div class="question-card" id="qc10">
+  <div class="q-number">Question 10</div>
+  <div class="q-text">Which loop structure accurately reflects a logarithmic O(log n) time complexity?</div>
+  <div class="options" id="q10">
+    <label class="option-label"><input type="radio" name="q10" value="A"> A. <code>for (i = 0; i &lt; n; i++)</code></label>
+    <label class="option-label"><input type="radio" name="q10" value="B"> B. <code>for (i = 1; i &lt;= n; i = i * 2)</code></label>
+    <label class="option-label"><input type="radio" name="q10" value="C"> C. <code>for (i = 1; i &lt; n; i = i + 2)</code></label>
+    <label class="option-label"><input type="radio" name="q10" value="D"> D. <code>for (i = 0; i &lt; n; i = i * i)</code></label>
+  </div>
+  <div class="feedback" id="fb10"></div>
+</div>
+
+<!-- Q11 -->
+<div class="question-card" id="qc11">
+  <div class="q-number">Question 11</div>
+  <div class="q-text">Which of the following correctly identifies the inner loop responsible for finding the minimum element in Selection Sort?</div>
+  <div class="options" id="q11">
+    <label class="option-label"><input type="radio" name="q11" value="A"> A. <code>for j = i+1 to N { if A[j] &lt; A[imin] then imin = j }</code></label>
+    <label class="option-label"><input type="radio" name="q11" value="B"> B. <code>for j = 1 to N-i { if A[j] &gt; A[j+1] then flag = 1 }</code></label>
+    <label class="option-label"><input type="radio" name="q11" value="C"> C. <code>for j = 1 to N { if A[i] &lt; A[j] then swap(A[i], A[j]) }</code></label>
+    <label class="option-label"><input type="radio" name="q11" value="D"> D. <code>for j = i to N { if A[j] == key then return j }</code></label>
+  </div>
+  <div class="feedback" id="fb11"></div>
+</div>
+
+<!-- Q12 -->
+<div class="question-card" id="qc12">
+  <div class="q-number">Question 12</div>
+  <div class="q-text">Consider an algorithm that traverses an array of size N sequentially, and then traverses another entirely independent array of size M. Which code structure matches this, and what is its complexity?</div>
+  <div class="options" id="q12">
+    <label class="option-label"><input type="radio" name="q12" value="A"> A. Nested loops; O(N * M)</label>
+    <label class="option-label"><input type="radio" name="q12" value="B"> B. Two consecutive separate loops; O(N + M)</label>
+    <label class="option-label"><input type="radio" name="q12" value="C"> C. A single loop iterating N+M times; O(max(N, M)^2)</label>
+    <label class="option-label"><input type="radio" name="q12" value="D"> D. Two consecutive separate loops; O(N log M)</label>
+  </div>
+  <div class="feedback" id="fb12"></div>
+</div>
+
+<!-- Q13 -->
+<div class="question-card" id="qc13">
+  <div class="q-number">Question 13</div>
+  <div class="q-text">Identify the sorting algorithm represented by this partial logic:</div>
+  <pre>Partition list into sorted and unsorted. Select smallest element
+from unsorted part and put it at the end of sorted part.</pre>
+  <div class="options" id="q13">
+    <label class="option-label"><input type="radio" name="q13" value="A"> A. Bubble Sort</label>
+    <label class="option-label"><input type="radio" name="q13" value="B"> B. Merge Sort</label>
+    <label class="option-label"><input type="radio" name="q13" value="C"> C. Selection Sort</label>
+    <label class="option-label"><input type="radio" name="q13" value="D"> D. Binary Sort</label>
+  </div>
+  <div class="feedback" id="fb13"></div>
+</div>
+
+<!-- Q14 -->
+<div class="question-card" id="qc14">
+  <div class="q-number">Question 14</div>
+  <div class="q-text">Which snippet represents the most optimal mathematical solution to sum numbers from 1 to N in O(1) time?</div>
+  <div class="options" id="q14">
+    <label class="option-label"><input type="radio" name="q14" value="A"> A. <code>for(i=1; i&lt;=N; i++) result += 1;</code></label>
+    <label class="option-label"><input type="radio" name="q14" value="B"> B. <code>result = N * (N + 1) / 2;</code></label>
+    <label class="option-label"><input type="radio" name="q14" value="C"> C. <code>while(N &gt; 0) { result += N; N--; }</code></label>
+    <label class="option-label"><input type="radio" name="q14" value="D"> D. <code>result = (N * N) / 2;</code></label>
+  </div>
+  <div class="feedback" id="fb14"></div>
+</div>
+
+<!-- Q15 -->
+<div class="question-card" id="qc15">
+  <div class="q-number">Question 15</div>
+  <div class="q-text">In Binary Search, what is the standard pseudocode formula used to calculate the middle index?</div>
+  <div class="options" id="q15">
+    <label class="option-label"><input type="radio" name="q15" value="A"> A. <code>mid = (low + high) / 2</code></label>
+    <label class="option-label"><input type="radio" name="q15" value="B"> B. <code>mid = (low * high) / 2</code></label>
+    <label class="option-label"><input type="radio" name="q15" value="C"> C. <code>mid = low + high / 2</code></label>
+    <label class="option-label"><input type="radio" name="q15" value="D"> D. <code>mid = high − low / 2</code></label>
+  </div>
+  <div class="feedback" id="fb15"></div>
+</div>
+
+<!-- Q16 -->
+<div class="question-card" id="qc16">
+  <div class="q-number">Question 16</div>
+  <div class="q-text">Which of the following blocks best represents a Linear Search algorithm?</div>
+  <div class="options" id="q16">
+    <label class="option-label"><input type="radio" name="q16" value="A"> A. <code>if A[mid] == key return mid;</code></label>
+    <label class="option-label"><input type="radio" name="q16" value="B"> B. <code>for i=1 to N: if A[i] == key return i; return -1;</code></label>
+    <label class="option-label"><input type="radio" name="q16" value="C"> C. <code>while low &lt;= high: mid = (low+high)/2;</code></label>
+    <label class="option-label"><input type="radio" name="q16" value="D"> D. <code>for i=1 to N: if A[i] &gt; A[i+1] swap;</code></label>
+  </div>
+  <div class="feedback" id="fb16"></div>
+</div>
+
+<!-- Q17 -->
+<div class="question-card" id="qc17">
+  <div class="q-number">Question 17</div>
+  <div class="q-text">What is the Big-O notation for an algorithm denoted by the function <code>f(n) = c^n</code> (where c is a constant &gt; 1)?</div>
+  <div class="options" id="q17">
+    <label class="option-label"><input type="radio" name="q17" value="A"> A. Polynomial time O(n^c)</label>
+    <label class="option-label"><input type="radio" name="q17" value="B"> B. Logarithmic time O(log n)</label>
+    <label class="option-label"><input type="radio" name="q17" value="C"> C. Exponential time O(c^n)</label>
+    <label class="option-label"><input type="radio" name="q17" value="D"> D. Factorial time O(n!)</label>
+  </div>
+  <div class="feedback" id="fb17"></div>
+</div>
+
+<!-- Q18 -->
+<div class="question-card" id="qc18">
+  <div class="q-number">Question 18</div>
+  <div class="q-text">Which of the following conditions correctly stops the Binary Search loop when the element is NOT found?</div>
+  <div class="options" id="q18">
+    <label class="option-label"><input type="radio" name="q18" value="A"> A. When <code>low &gt; high</code></label>
+    <label class="option-label"><input type="radio" name="q18" value="B"> B. When <code>mid == 0</code></label>
+    <label class="option-label"><input type="radio" name="q18" value="C"> C. When <code>A[mid] == key</code></label>
+    <label class="option-label"><input type="radio" name="q18" value="D"> D. When <code>low == high</code></label>
+  </div>
+  <div class="feedback" id="fb18"></div>
+</div>
+
+<!-- Q19 -->
+<div class="question-card" id="qc19">
+  <div class="q-number">Question 19</div>
+  <div class="q-text">Which pseudocode correctly creates an O(N²) loop structure?</div>
+  <div class="options" id="q19">
+    <label class="option-label"><input type="radio" name="q19" value="A"> A. <code>for i=1 to N: for j=1 to 10: print(j)</code></label>
+    <label class="option-label"><input type="radio" name="q19" value="B"> B. <code>for i=1 to N: i = i*2</code></label>
+    <label class="option-label"><input type="radio" name="q19" value="C"> C. <code>for i=1 to N: for j=1 to M: print(i*j)</code></label>
+    <label class="option-label"><input type="radio" name="q19" value="D"> D. <code>for i=1 to N: for j=1 to N: print(i*j)</code></label>
+  </div>
+  <div class="feedback" id="fb19"></div>
+</div>
+
+<!-- Q20 -->
+<div class="question-card" id="qc20">
+  <div class="q-number">Question 20</div>
+  <div class="q-text">Trace Bubble Sort on the array <code>[4, 1, 5, 2, 3]</code>. What will the array look like after the FIRST complete outer loop pass?</div>
+  <div class="options" id="q20">
+    <label class="option-label"><input type="radio" name="q20" value="A"> A. [1, 4, 2, 3, 5]</label>
+    <label class="option-label"><input type="radio" name="q20" value="B"> B. [1, 4, 5, 2, 3]</label>
+    <label class="option-label"><input type="radio" name="q20" value="C"> C. [1, 2, 3, 4, 5]</label>
+    <label class="option-label"><input type="radio" name="q20" value="D"> D. [4, 1, 2, 3, 5]</label>
+  </div>
+  <div class="feedback" id="fb20"></div>
+</div>
+
+<!-- Q21 -->
+<div class="question-card" id="qc21">
+  <div class="q-number">Question 21</div>
+  <div class="q-text">Trace Selection Sort on the array <code>[23, 78, 45, 8, 32, 56]</code>. What is the state of the array after the FIRST swap?</div>
+  <div class="options" id="q21">
+    <label class="option-label"><input type="radio" name="q21" value="A"> A. [8, 23, 78, 45, 32, 56]</label>
+    <label class="option-label"><input type="radio" name="q21" value="B"> B. [8, 78, 45, 23, 32, 56]</label>
+    <label class="option-label"><input type="radio" name="q21" value="C"> C. [23, 8, 45, 78, 32, 56]</label>
+    <label class="option-label"><input type="radio" name="q21" value="D"> D. [8, 32, 45, 78, 23, 56]</label>
+  </div>
+  <div class="feedback" id="fb21"></div>
+</div>
+
+<!-- Q22 -->
+<div class="question-card" id="qc22">
+  <div class="q-number">Question 22</div>
+  <div class="q-text">Given the sorted array <code>[2, 3, 10, 30, 40, 50, 70]</code> and a target <code>K = 40</code>. Using Binary Search (1-based index), what is the value of <code>mid</code> and <code>A[mid]</code> during the FIRST iteration?</div>
+  <div class="options" id="q22">
+    <label class="option-label"><input type="radio" name="q22" value="A"> A. mid = 3, A[mid] = 10</label>
+    <label class="option-label"><input type="radio" name="q22" value="B"> B. mid = 4, A[mid] = 30</label>
+    <label class="option-label"><input type="radio" name="q22" value="C"> C. mid = 5, A[mid] = 40</label>
+    <label class="option-label"><input type="radio" name="q22" value="D"> D. mid = 4, A[mid] = 40</label>
+  </div>
+  <div class="feedback" id="fb22"></div>
+</div>
+
+<!-- Q23 -->
+<div class="question-card" id="qc23">
+  <div class="q-number">Question 23</div>
+  <div class="q-text">Trace the following loop:</div>
+  <pre>result = 0;
+for(i = 0; i &lt; 4; i++) {
+    for(j = 0; j &lt; 3; j++) {
+        result++;
+    }
+}</pre>
+  <div class="q-text" style="margin-top:0;">What is the final value of <code>result</code>?</div>
+  <div class="options" id="q23">
+    <label class="option-label"><input type="radio" name="q23" value="A"> A. 7</label>
+    <label class="option-label"><input type="radio" name="q23" value="B"> B. 12</label>
+    <label class="option-label"><input type="radio" name="q23" value="C"> C. 16</label>
+    <label class="option-label"><input type="radio" name="q23" value="D"> D. 9</label>
+  </div>
+  <div class="feedback" id="fb23"></div>
+</div>
+
+<!-- Q24 -->
+<div class="question-card" id="qc24">
+  <div class="q-number">Question 24</div>
+  <div class="q-text">Trace Binary Search for the target 11 in the array <code>[1, 5, 10, 11, 13, 15]</code>. Assuming 1-based indexing, what sequence of values does <code>A[mid]</code> take before finding the target?</div>
+  <div class="options" id="q24">
+    <label class="option-label"><input type="radio" name="q24" value="A"> A. 10, 13, 11</label>
+    <label class="option-label"><input type="radio" name="q24" value="B"> B. 11</label>
+    <label class="option-label"><input type="radio" name="q24" value="C"> C. 5, 11</label>
+    <label class="option-label"><input type="radio" name="q24" value="D"> D. 10, 11</label>
+  </div>
+  <div class="feedback" id="fb24"></div>
+</div>
+
+<!-- Q25 -->
+<div class="question-card" id="qc25">
+  <div class="q-number">Question 25</div>
+  <div class="q-text">Trace Linear Search looking for the value 9 in the array <code>[8, 12, 5, 9, 2]</code>. How many array elements are compared before the search terminates?</div>
+  <div class="options" id="q25">
+    <label class="option-label"><input type="radio" name="q25" value="A"> A. 3</label>
+    <label class="option-label"><input type="radio" name="q25" value="B"> B. 4</label>
+    <label class="option-label"><input type="radio" name="q25" value="C"> C. 5</label>
+    <label class="option-label"><input type="radio" name="q25" value="D"> D. 2</label>
+  </div>
+  <div class="feedback" id="fb25"></div>
+</div>
+
+<!-- Q26 -->
+<div class="question-card" id="qc26">
+  <div class="q-number">Question 26</div>
+  <div class="q-text">Trace the execution of this loop:</div>
+  <pre>for(i = 16; i &gt; 1; i = i / 2) { print(i); }</pre>
+  <div class="q-text" style="margin-top:0;">How many times does the print statement execute?</div>
+  <div class="options" id="q26">
+    <label class="option-label"><input type="radio" name="q26" value="A"> A. 5</label>
+    <label class="option-label"><input type="radio" name="q26" value="B"> B. 4</label>
+    <label class="option-label"><input type="radio" name="q26" value="C"> C. 16</label>
+    <label class="option-label"><input type="radio" name="q26" value="D"> D. 8</label>
+  </div>
+  <div class="feedback" id="fb26"></div>
+</div>
+
+<!-- Q27 -->
+<div class="question-card" id="qc27">
+  <div class="q-number">Question 27</div>
+  <div class="q-text">A Stack undergoes the following sequence of operations: <code>push(A), push(B), pop(), push(C), push(D), pop(), pop()</code>. What is the element currently at the top of the stack?</div>
+  <div class="options" id="q27">
+    <label class="option-label"><input type="radio" name="q27" value="A"> A. A</label>
+    <label class="option-label"><input type="radio" name="q27" value="B"> B. B</label>
+    <label class="option-label"><input type="radio" name="q27" value="C"> C. C</label>
+    <label class="option-label"><input type="radio" name="q27" value="D"> D. D</label>
+  </div>
+  <div class="feedback" id="fb27"></div>
+</div>
+
+<!-- Q28 -->
+<div class="question-card" id="qc28">
+  <div class="q-number">Question 28</div>
+  <div class="q-text">A Queue undergoes the following operations: <code>enqueue(10), enqueue(20), dequeue(), enqueue(30), dequeue()</code>. Which element is currently at the front of the queue?</div>
+  <div class="options" id="q28">
+    <label class="option-label"><input type="radio" name="q28" value="A"> A. 10</label>
+    <label class="option-label"><input type="radio" name="q28" value="B"> B. 20</label>
+    <label class="option-label"><input type="radio" name="q28" value="C"> C. 30</label>
+    <label class="option-label"><input type="radio" name="q28" value="D"> D. The queue is empty.</label>
+  </div>
+  <div class="feedback" id="fb28"></div>
+</div>
+
+<!-- Q29 -->
+<div class="question-card" id="qc29">
+  <div class="q-number">Question 29</div>
+  <div class="q-text">Consider an array currently storing <code>[10, 20, 30]</code>. If you want to insert the value 5 at index 0 while maintaining the sequence, how many shifting operations are required?</div>
+  <div class="options" id="q29">
+    <label class="option-label"><input type="radio" name="q29" value="A"> A. 0</label>
+    <label class="option-label"><input type="radio" name="q29" value="B"> B. 1</label>
+    <label class="option-label"><input type="radio" name="q29" value="C"> C. 3</label>
+    <label class="option-label"><input type="radio" name="q29" value="D"> D. 4</label>
+  </div>
+  <div class="feedback" id="fb29"></div>
+</div>
+
+<!-- Q30 -->
+<div class="question-card" id="qc30">
+  <div class="q-number">Question 30</div>
+  <div class="q-text">Trace this function:</div>
+  <pre>function logarithmic(n) {
+    result = 0;
+    while (n &gt; 1) {
+        n = n / 2;
+        result++;
+    }
+    return result;
+}</pre>
+  <div class="q-text" style="margin-top:0;">If <code>n = 8</code>, what does the function return?</div>
+  <div class="options" id="q30">
+    <label class="option-label"><input type="radio" name="q30" value="A"> A. 2</label>
+    <label class="option-label"><input type="radio" name="q30" value="B"> B. 3</label>
+    <label class="option-label"><input type="radio" name="q30" value="C"> C. 4</label>
+    <label class="option-label"><input type="radio" name="q30" value="D"> D. 8</label>
+  </div>
+  <div class="feedback" id="fb30"></div>
+</div>
+
+<!-- Q31 -->
+<div class="question-card" id="qc31">
+  <div class="q-number">Question 31</div>
+  <div class="q-text">Given a Linked List <code>Node1 -&gt; Node2 -&gt; Node3 -&gt; null</code>. If <code>Node2</code> is deleted, what does the <code>next</code> pointer of <code>Node1</code> now point to?</div>
+  <div class="options" id="q31">
+    <label class="option-label"><input type="radio" name="q31" value="A"> A. null</label>
+    <label class="option-label"><input type="radio" name="q31" value="B"> B. Node2</label>
+    <label class="option-label"><input type="radio" name="q31" value="C"> C. Node3</label>
+    <label class="option-label"><input type="radio" name="q31" value="D"> D. It becomes unassigned.</label>
+  </div>
+  <div class="feedback" id="fb31"></div>
+</div>
+
+<!-- Q32 -->
+<div class="question-card" id="qc32">
+  <div class="q-number">Question 32</div>
+  <div class="q-text">Trace the time complexity of the following code snippet:</div>
+  <pre>val = 12;
+if (val &lt; 18) {
+    for(i=0; i&lt;n; i++) { ... }
+}</pre>
+  <div class="options" id="q32">
+    <label class="option-label"><input type="radio" name="q32" value="A"> A. O(1)</label>
+    <label class="option-label"><input type="radio" name="q32" value="B"> B. O(log n)</label>
+    <label class="option-label"><input type="radio" name="q32" value="C"> C. O(n)</label>
+    <label class="option-label"><input type="radio" name="q32" value="D"> D. O(n^2)</label>
+  </div>
+  <div class="feedback" id="fb32"></div>
+</div>
+
+<!-- Q33 -->
+<div class="question-card" id="qc33">
+  <div class="q-number">Question 33</div>
+  <div class="q-text">Trace Binary Search for the value 7 in the array <code>[1, 5, 10, 11, 13, 15]</code>. What is the final output of the function?</div>
+  <div class="options" id="q33">
+    <label class="option-label"><input type="radio" name="q33" value="A"> A. 0</label>
+    <label class="option-label"><input type="radio" name="q33" value="B"> B. 1</label>
+    <label class="option-label"><input type="radio" name="q33" value="C"> C. -1</label>
+    <label class="option-label"><input type="radio" name="q33" value="D"> D. 7</label>
+  </div>
+  <div class="feedback" id="fb33"></div>
+</div>
+
+<!-- Q34 -->
+<div class="question-card" id="qc34">
+  <div class="q-number">Question 34</div>
+  <div class="q-text">Trace the following loop:</div>
+  <pre>for(i = 0; i &lt; n; i += 2) { result++; }</pre>
+  <div class="q-text" style="margin-top:0;">What is the Big-O time complexity?</div>
+  <div class="options" id="q34">
+    <label class="option-label"><input type="radio" name="q34" value="A"> A. O(log n)</label>
+    <label class="option-label"><input type="radio" name="q34" value="B"> B. O(1)</label>
+    <label class="option-label"><input type="radio" name="q34" value="C"> C. O(n/2)</label>
+    <label class="option-label"><input type="radio" name="q34" value="D"> D. O(n)</label>
+  </div>
+  <div class="feedback" id="fb34"></div>
+</div>
+
+<!-- Q35 -->
+<div class="question-card" id="qc35">
+  <div class="q-number">Question 35</div>
+  <div class="q-text">Trace the time complexity of these nested loops:</div>
+  <pre>for (i = 0; i &lt; n; i++) {
+    for (j = i; j &lt; n; j++) {
+        print(j);
+    }
+}</pre>
+  <div class="options" id="q35">
+    <label class="option-label"><input type="radio" name="q35" value="A"> A. O(n)</label>
+    <label class="option-label"><input type="radio" name="q35" value="B"> B. O(n log n)</label>
+    <label class="option-label"><input type="radio" name="q35" value="C"> C. O(n^2)</label>
+    <label class="option-label"><input type="radio" name="q35" value="D"> D. O(1)</label>
+  </div>
+  <div class="feedback" id="fb35"></div>
+</div>
+
+<!-- Q36 -->
+<div class="question-card" id="qc36">
+  <div class="q-number">Question 36</div>
+  <div class="q-text">If a Linear Search algorithm is executed on an array of size N, and the target element does not exist in the array, how many comparisons will occur?</div>
+  <div class="options" id="q36">
+    <label class="option-label"><input type="radio" name="q36" value="A"> A. 1</label>
+    <label class="option-label"><input type="radio" name="q36" value="B"> B. N/2</label>
+    <label class="option-label"><input type="radio" name="q36" value="C"> C. N</label>
+    <label class="option-label"><input type="radio" name="q36" value="D"> D. N - 1</label>
+  </div>
+  <div class="feedback" id="fb36"></div>
+</div>
+
+<!-- Q37 -->
+<div class="question-card" id="qc37">
+  <div class="q-number">Question 37</div>
+  <div class="q-text">Tricky Trace: Analyze the time complexity of the following code:</div>
+  <pre>for (i = 0; i &lt; n; i++) {
+    for (j = 1; j &lt; 100; j = j * 2) {
+        print(i * j);
+    }
+}</pre>
+  <div class="options" id="q37">
+    <label class="option-label"><input type="radio" name="q37" value="A"> A. O(n^2)</label>
+    <label class="option-label"><input type="radio" name="q37" value="B"> B. O(n log n)</label>
+    <label class="option-label"><input type="radio" name="q37" value="C"> C. O(n)</label>
+    <label class="option-label"><input type="radio" name="q37" value="D"> D. O(log n)</label>
+  </div>
+  <div class="feedback" id="fb37"></div>
+</div>
+
+<!-- Q38 -->
+<div class="question-card" id="qc38">
+  <div class="q-number">Question 38</div>
+  <div class="q-text">Tricky Trace: What is the Big-O time complexity of Selection Sort if the provided array is ALREADY perfectly sorted in ascending order?</div>
+  <div class="options" id="q38">
+    <label class="option-label"><input type="radio" name="q38" value="A"> A. O(1)</label>
+    <label class="option-label"><input type="radio" name="q38" value="B"> B. O(log n)</label>
+    <label class="option-label"><input type="radio" name="q38" value="C"> C. O(n)</label>
+    <label class="option-label"><input type="radio" name="q38" value="D"> D. O(n^2)</label>
+  </div>
+  <div class="feedback" id="fb38"></div>
+</div>
+
+<!-- Q39 -->
+<div class="question-card" id="qc39">
+  <div class="q-number">Question 39</div>
+  <div class="q-text">Tricky Logic: Identify the overall time complexity of this sequential code:</div>
+  <pre>result = 0;
+for (i = 0; i &lt; n; i++) { result += i; }
+for (j = 0; j &lt; m; j++) { result += j; }</pre>
+  <div class="options" id="q39">
+    <label class="option-label"><input type="radio" name="q39" value="A"> A. O(n * m)</label>
+    <label class="option-label"><input type="radio" name="q39" value="B"> B. O(n + m)</label>
+    <label class="option-label"><input type="radio" name="q39" value="C"> C. O(max(n, m)^2)</label>
+    <label class="option-label"><input type="radio" name="q39" value="D"> D. O(n)</label>
+  </div>
+  <div class="feedback" id="fb39"></div>
+</div>
+
+<!-- Q40 -->
+<div class="question-card" id="qc40">
+  <div class="q-number">Question 40</div>
+  <div class="q-text">Tricky Trace: Look closely at the loop syntax. What is its time complexity?</div>
+  <pre>for (int i = 1; i &lt;= n; ) {
+    i *= 2;
+}</pre>
+  <div class="options" id="q40">
+    <label class="option-label"><input type="radio" name="q40" value="A"> A. O(n)</label>
+    <label class="option-label"><input type="radio" name="q40" value="B"> B. O(n^2)</label>
+    <label class="option-label"><input type="radio" name="q40" value="C"> C. O(log n)</label>
+    <label class="option-label"><input type="radio" name="q40" value="D"> D. Infinite loop</label>
+  </div>
+  <div class="feedback" id="fb40"></div>
+</div>
+
+<!-- Q41 -->
+<div class="question-card" id="qc41">
+  <div class="q-number">Question 41</div>
+  <div class="q-text">Tricky Math Complexity: The mathematical formula for the sum of an arithmetic progression is <code>n * (n + 1) / 2</code>. If implemented in code as a direct mathematical calculation, what is its Big-O time complexity?</div>
+  <div class="options" id="q41">
+    <label class="option-label"><input type="radio" name="q41" value="A"> A. O(n)</label>
+    <label class="option-label"><input type="radio" name="q41" value="B"> B. O(n^2)</label>
+    <label class="option-label"><input type="radio" name="q41" value="C"> C. O(1)</label>
+    <label class="option-label"><input type="radio" name="q41" value="D"> D. O(log n)</label>
+  </div>
+  <div class="feedback" id="fb41"></div>
+</div>
+
+<!-- Q42 -->
+<div class="question-card" id="qc42">
+  <div class="q-number">Question 42</div>
+  <div class="q-text">Tricky Trace: Analyze the following function:</div>
+  <pre>function constant(n) {
+    result = n * n * n;
+    return result;
+}</pre>
+  <div class="q-text" style="margin-top:0;">What is the time complexity of this specific function?</div>
+  <div class="options" id="q42">
+    <label class="option-label"><input type="radio" name="q42" value="A"> A. O(n^3)</label>
+    <label class="option-label"><input type="radio" name="q42" value="B"> B. O(n^2)</label>
+    <label class="option-label"><input type="radio" name="q42" value="C"> C. O(n)</label>
+    <label class="option-label"><input type="radio" name="q42" value="D"> D. O(1)</label>
+  </div>
+  <div class="feedback" id="fb42"></div>
+</div>
+
+<!-- Q43 -->
+<div class="question-card" id="qc43">
+  <div class="q-number">Question 43</div>
+  <div class="q-text">Tricky Logic: You are given an algorithm whose exact step count formula is <code>T(n) = 3n + n log n + 45</code>. What is the tightest Big-O notation for this algorithm?</div>
+  <div class="options" id="q43">
+    <label class="option-label"><input type="radio" name="q43" value="A"> A. O(n)</label>
+    <label class="option-label"><input type="radio" name="q43" value="B"> B. O(n log n)</label>
+    <label class="option-label"><input type="radio" name="q43" value="C"> C. O(3n)</label>
+    <label class="option-label"><input type="radio" name="q43" value="D"> D. O(n^2)</label>
+  </div>
+  <div class="feedback" id="fb43"></div>
+</div>
+
+<!-- Q44 -->
+<div class="question-card" id="qc44">
+  <div class="q-number">Question 44</div>
+  <div class="q-text">Tricky Loop Modification:</div>
+  <pre>for (i = 0; i &lt; n; i++) {
+    print(i);
+    i++; // Notice this line
+}</pre>
+  <div class="q-text" style="margin-top:0;">If <code>n = 10</code>, how many times will the <code>print</code> statement execute, and what is the Big-O complexity?</div>
+  <div class="options" id="q44">
+    <label class="option-label"><input type="radio" name="q44" value="A"> A. 10 times; O(n)</label>
+    <label class="option-label"><input type="radio" name="q44" value="B"> B. 5 times; O(n/2)</label>
+    <label class="option-label"><input type="radio" name="q44" value="C"> C. 5 times; O(n)</label>
+    <label class="option-label"><input type="radio" name="q44" value="D"> D. Infinite loop; O(∞)</label>
+  </div>
+  <div class="feedback" id="fb44"></div>
+</div>
+
+<!-- Q45 -->
+<div class="question-card" id="qc45">
+  <div class="q-number">Question 45</div>
+  <div class="q-text">Tricky Data Structure Logic: Which of the following operations takes strictly O(1) time in a Linked List (assuming you have the pointer to the specific node) but generally takes O(N) time in an Array?</div>
+  <div class="options" id="q45">
+    <label class="option-label"><input type="radio" name="q45" value="A"> A. Accessing the middle element directly.</label>
+    <label class="option-label"><input type="radio" name="q45" value="B"> B. Inserting or deleting a node without shifting other elements.</label>
+    <label class="option-label"><input type="radio" name="q45" value="C"> C. Finding the maximum value.</label>
+    <label class="option-label"><input type="radio" name="q45" value="D"> D. Sorting the elements.</label>
+  </div>
+  <div class="feedback" id="fb45"></div>
+</div>
+
+<!-- Q46 -->
+<div class="question-card" id="qc46">
+  <div class="q-number">Question 46</div>
+  <div class="q-text">Tricky Concept: A specific Graph structure is created with 4 vertices and 3 edges connecting them. Is this data structure guaranteed to be a Tree?</div>
+  <div class="options" id="q46">
+    <label class="option-label"><input type="radio" name="q46" value="A"> A. Yes, because edges = vertices - 1 implies it's a tree.</label>
+    <label class="option-label"><input type="radio" name="q46" value="B"> B. No, because a Graph can never be a Tree.</label>
+    <label class="option-label"><input type="radio" name="q46" value="C"> C. No, because the graph might be disconnected (e.g., a cycle of 3 vertices and one isolated vertex).</label>
+    <label class="option-label"><input type="radio" name="q46" value="D"> D. Yes, because all non-linear structures with 4 vertices are trees.</label>
+  </div>
+  <div class="feedback" id="fb46"></div>
+</div>
+
+<!-- Q47 -->
+<div class="question-card" id="qc47">
+  <div class="q-number">Question 47</div>
+  <div class="q-text">Tricky Queue/Stack Math: You start with an empty data structure. You push/enqueue 7 items, pop/dequeue 3 items, push/enqueue 2 more items, and finally pop/dequeue 4 items. How many items remain inside?</div>
+  <div class="options" id="q47">
+    <label class="option-label"><input type="radio" name="q47" value="A"> A. 0</label>
+    <label class="option-label"><input type="radio" name="q47" value="B"> B. 2</label>
+    <label class="option-label"><input type="radio" name="q47" value="C"> C. 4</label>
+    <label class="option-label"><input type="radio" name="q47" value="D"> D. 6</label>
+  </div>
+  <div class="feedback" id="fb47"></div>
+</div>
+
+<!-- Q48 -->
+<div class="question-card" id="qc48">
+  <div class="q-number">Question 48</div>
+  <div class="q-text">Tricky Big-O Reduction: According to the properties of Big-O, if the running time of an algorithm is represented by the sum <code>e^n + n^4</code>, what is the valid upper bound O() notation?</div>
+  <div class="options" id="q48">
+    <label class="option-label"><input type="radio" name="q48" value="A"> A. O(n^4)</label>
+    <label class="option-label"><input type="radio" name="q48" value="B"> B. O(e^n * n^4)</label>
+    <label class="option-label"><input type="radio" name="q48" value="C"> C. O(e^n)</label>
+    <label class="option-label"><input type="radio" name="q48" value="D"> D. O(n^e)</label>
+  </div>
+  <div class="feedback" id="fb48"></div>
+</div>
+
+<!-- Q49 -->
+<div class="question-card" id="qc49">
+  <div class="q-number">Question 49</div>
+  <div class="q-text">Tricky Evaluation: You implement an optimized version of Bubble Sort that includes a <code>flag</code> to check if any swaps occurred. If no swaps occur, the loop breaks early. What is the time complexity of this optimized algorithm if the input array is already completely sorted?</div>
+  <div class="options" id="q49">
+    <label class="option-label"><input type="radio" name="q49" value="A"> A. O(n^2)</label>
+    <label class="option-label"><input type="radio" name="q49" value="B"> B. O(n log n)</label>
+    <label class="option-label"><input type="radio" name="q49" value="C"> C. O(n)</label>
+    <label class="option-label"><input type="radio" name="q49" value="D"> D. O(1)</label>
+  </div>
+  <div class="feedback" id="fb49"></div>
+</div>
+
+<!-- Q50 -->
+<div class="question-card" id="qc50">
+  <div class="q-number">Question 50</div>
+  <div class="q-text">Tricky Code Check: Why might this pseudocode fail the 'Definiteness' or 'Finiteness' property of an algorithm?</div>
+  <pre>while (x &gt; 0) {
+    print(x);
+}</pre>
+  <div class="options" id="q50">
+    <label class="option-label"><input type="radio" name="q50" value="A"> A. It does not take any inputs.</label>
+    <label class="option-label"><input type="radio" name="q50" value="B"> B. It is not written in a specific programming language.</label>
+    <label class="option-label"><input type="radio" name="q50" value="C"> C. If x is initialized to a positive number, the loop never modifies x, leading to an infinite loop (fails Finiteness).</label>
+    <label class="option-label"><input type="radio" name="q50" value="D"> D. It does not produce an output.</label>
+  </div>
+  <div class="feedback" id="fb50"></div>
+</div>
+
+<!-- Q51 -->
+<div class="question-card" id="qc51">
+  <div class="q-number">Question 51</div>
+  <div class="q-text">Tricky Array vs List: If you frequently need to access elements randomly by their index (e.g., retrieving the 50th, then the 10th, then the 100th item), which structure is superior and why?</div>
+  <div class="options" id="q51">
+    <label class="option-label"><input type="radio" name="q51" value="A"> A. Linked List, because it allows O(1) jumping between nodes via pointers.</label>
+    <label class="option-label"><input type="radio" name="q51" value="B"> B. Array, because it offers O(1) random access time due to contiguous memory allocation.</label>
+    <label class="option-label"><input type="radio" name="q51" value="C"> C. Stack, because you can pop exactly the elements you need.</label>
+    <label class="option-label"><input type="radio" name="q51" value="D"> D. Both Array and Linked List perform this in O(1) time.</label>
+  </div>
+  <div class="feedback" id="fb51"></div>
+</div>
+
+<button class="btn-reset" onclick="resetQuiz()">🔄 Reset Quiz</button>
+
+</div><!-- end container -->
+
+<div class="page-footer">
+  <p>♥ الحمد لله</p>
+  <p><strong>By : Eng / Moataz</strong></p>
+</div>
+
+<script>
+const ANSWERS = {
+  1:'B',2:'C',3:'D',4:'B',5:'B',6:'A',7:'C',8:'C',9:'B',10:'B',
+  11:'A',12:'B',13:'C',14:'B',15:'A',16:'B',17:'C',18:'A',19:'D',20:'A',
+  21:'B',22:'B',23:'B',24:'A',25:'B',26:'B',27:'A',28:'C',29:'C',30:'B',
+  31:'C',32:'C',33:'C',34:'D',35:'C',36:'C',37:'C',38:'D',39:'B',40:'C',
+  41:'C',42:'D',43:'B',44:'C',45:'B',46:'C',47:'B',48:'C',49:'C',50:'C',
+  51:'B'
+};
+const TOTAL_Q = 51;
+let score = 0;
+let answered = 0;
+const userAnswers = {};
+
+function updateScorebar(){
+  document.getElementById('score').textContent = score;
+  document.getElementById('total').textContent = score + (answered - Object.values(userAnswers).filter(v=>v==='correct').length);
+  document.getElementById('score').textContent = Object.values(userAnswers).filter(v=>v==='correct').length;
+  document.getElementById('total').textContent = answered;
+  document.getElementById('answered').textContent = answered;
+}
+
+document.querySelectorAll('input[type="radio"]').forEach(radio => {
+  radio.addEventListener('change', function(){
+    const name = this.name;
+    const qNum = parseInt(name.replace('q',''));
+    if(userAnswers[qNum]) return; // already answered
+
+    const chosen = this.value;
+    const correct = ANSWERS[qNum];
+    userAnswers[qNum] = chosen === correct ? 'correct' : 'wrong';
+    answered++;
+    if(chosen === correct) score++;
+
+    // Style card
+    const card = document.getElementById('qc' + qNum);
+    card.classList.add(chosen === correct ? 'correct' : 'wrong');
+
+    // Style labels
+    const labels = document.querySelectorAll(`input[name="${name}"]`);
+    labels.forEach(inp => {
+      const lbl = inp.parentElement;
+      if(inp.value === chosen && chosen === correct) lbl.classList.add('selected-correct');
+      else if(inp.value === chosen && chosen !== correct) lbl.classList.add('selected-wrong');
+      if(inp.value === correct && chosen !== correct) lbl.classList.add('reveal-correct');
+      inp.disabled = true;
+    });
+
+    // Feedback
+    const fb = document.getElementById('fb' + qNum);
+    if(chosen === correct){
+      fb.textContent = '✅ Correct!';
+      fb.className = 'feedback correct';
+    } else {
+      fb.textContent = `❌ Wrong. Correct answer: ${correct}`;
+      fb.className = 'feedback wrong';
+    }
+
+    updateScorebar();
+  });
+});
+
+function resetQuiz(){
+  document.querySelectorAll('input[type="radio"]').forEach(r => {
+    r.checked = false;
+    r.disabled = false;
+    r.parentElement.className = 'option-label';
+  });
+  document.querySelectorAll('.question-card').forEach(c => c.className = 'question-card');
+  document.querySelectorAll('.feedback').forEach(f => { f.textContent=''; f.className='feedback'; });
+  Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+  score = 0; answered = 0;
+  document.getElementById('score').textContent = '0';
+  document.getElementById('total').textContent = '0';
+  document.getElementById('answered').textContent = '0';
+  window.scrollTo(0,0);
+}
+
+updateScorebar();
+</script>
+</body>
+</html>
