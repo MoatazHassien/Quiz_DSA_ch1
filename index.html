@@ -28,6 +28,7 @@ header{
   background:rgba(6,10,16,.92);backdrop-filter:blur(16px);
   border-bottom:1px solid var(--border);
   padding:14px 28px;display:flex;align-items:center;gap:20px;
+  flex-wrap:wrap;
 }
 .hdr-title{
   font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;
@@ -37,18 +38,28 @@ header{
   font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);
   margin-left:auto;white-space:nowrap;
 }
-.progress-wrap{flex:1;max-width:400px;height:4px;background:var(--border);border-radius:4px;overflow:hidden}
+.progress-wrap{flex:1;max-width:400px;min-width:120px;height:4px;background:var(--border);border-radius:4px;overflow:hidden}
 .progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--t-color));
   border-radius:4px;transition:width .4s ease;width:0%}
 
-/* ─── SCORE PILL ─────────────────────────────────────────── */
+/* ─── SCORE PILLS ────────────────────────────────────────── */
+.scores-wrap{
+  display:flex;align-items:center;gap:10px;
+}
 .score-pill{
-  display:flex;align-items:center;gap:8px;
+  display:flex;align-items:center;gap:6px;
   background:var(--surface);border:1px solid var(--border);
-  border-radius:50px;padding:6px 16px;
+  border-radius:50px;padding:6px 14px;
   font-size:13px;color:var(--muted);white-space:nowrap;
 }
-.score-num{font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.score-pill.correct-pill{border-color:rgba(34,212,107,.25)}
+.score-pill.wrong-pill{border-color:rgba(255,78,78,.25)}
+.score-num{font-weight:700;font-family:'JetBrains Mono',monospace}
+.score-num.green{color:var(--green)}
+.score-num.red{color:var(--red)}
+.score-icon{font-size:12px;line-height:1}
+.score-pill.correct-pill .score-icon{color:var(--green)}
+.score-pill.wrong-pill .score-icon{color:var(--red)}
 
 /* ─── MAIN LAYOUT ────────────────────────────────────────── */
 main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
@@ -107,13 +118,49 @@ main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
 .opt .opt-code{font-family:'JetBrains Mono',monospace;font-size:12px;display:block;
   margin-top:4px;color:#7ab8d8;white-space:pre;line-height:1.7}
 
-/* ─── FEEDBACK ───────────────────────────────────────────── */
+/* ─── FEEDBACK & EXPLANATION ─────────────────────────────── */
 .feedback{
   border-radius:8px;padding:12px 16px;font-size:14px;line-height:1.5;
-  margin-bottom:22px;display:none;
+  margin-bottom:12px;display:none;
 }
 .feedback.correct{background:rgba(34,212,107,.1);border:1px solid rgba(34,212,107,.3);color:#7de8a8}
 .feedback.wrong{background:rgba(255,78,78,.1);border:1px solid rgba(255,78,78,.3);color:#ff9090}
+
+.explanation{
+  background:rgba(0,195,255,.06);
+  border:1px solid rgba(0,195,255,.2);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  padding:16px 20px;
+  margin-bottom:22px;
+  font-size:14px;
+  line-height:1.8;
+  color:#c8dfe8;
+  text-align:right;
+  direction:rtl;
+}
+.explanation strong, .explanation b{
+  color:var(--accent);
+  font-weight:600;
+}
+.explanation code{
+  font-family:'JetBrains Mono',monospace;
+  background:rgba(0,0,0,.3);
+  padding:2px 6px;
+  border-radius:4px;
+  font-size:12px;
+  color:#a8d8f0;
+  direction:ltr;
+  display:inline-block;
+}
+.explanation .ex-title{
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:6px;
+  display:block;
+  font-size:13px;
+  letter-spacing:1px;
+}
 
 /* ─── NAVIGATION ─────────────────────────────────────────── */
 .nav{display:flex;justify-content:space-between;align-items:center}
@@ -147,6 +194,24 @@ main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
 .res-msg{font-size:16px;color:var(--muted);margin-bottom:6px}
 .res-score{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent)}
 
+/* ─── RESULT SCORE CARDS ─────────────────────────────────── */
+.res-score-cards{
+  display:flex;justify-content:center;gap:16px;margin:20px auto 0;max-width:420px;
+}
+.res-score-card{
+  flex:1;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:18px 16px;text-align:center;
+}
+.res-score-card.correct-card{border-color:rgba(34,212,107,.25)}
+.res-score-card.wrong-card{border-color:rgba(255,78,78,.25)}
+.res-score-card.unanswered-card{border-color:rgba(90,116,144,.25)}
+.res-card-icon{font-size:20px;margin-bottom:6px}
+.res-card-num{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;line-height:1.2}
+.res-card-num.green{color:var(--green)}
+.res-card-num.red{color:var(--red)}
+.res-card-num.muted{color:var(--muted)}
+.res-card-label{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.5px}
+
 .breakdown{
   background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
   padding:24px 28px;margin-bottom:24px;
@@ -166,6 +231,62 @@ main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
   transition:var(--transition);
 }
 .btn-restart:hover{background:var(--accent);color:#060a10}
+
+.res-actions{
+  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+  margin-top:16px;
+}
+.btn-print{
+  display:block;font-family:'JetBrains Mono',monospace;
+  font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:14px 36px;background:transparent;border:1.5px solid var(--muted);
+  color:var(--muted);border-radius:8px;cursor:pointer;
+  transition:var(--transition);
+}
+.btn-print:hover{background:var(--muted);color:var(--bg)}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media(max-width:640px){
+  header{padding:10px 14px;gap:10px}
+  .hdr-title{font-size:11px}
+  .scores-wrap{order:10;width:100%;justify-content:center}
+  .q-card{padding:22px 18px}
+  .q-text{font-size:17px}
+  .res-score-cards{flex-direction:column;max-width:200px}
+}
+
+/* ─── PRINT STYLES ───────────────────────────────────────── */
+@media print {
+  body { background: #fff !important; color: #000 !important; background-image: none !important; }
+  * { box-shadow: none !important; animation: none !important; transition: none !important; }
+  header { position: relative !important; background: #fff !important; border-bottom: 2px solid #000 !important; backdrop-filter: none !important; }
+  .hdr-title, .hdr-counter { color: #000 !important; }
+  .progress-wrap, .scores-wrap { display: none !important; }
+  main { padding: 20px 0 !important; }
+  .q-card, .breakdown, .res-score-card { background: #fff !important; border: 1px solid #ddd !important; break-inside: avoid; }
+  .q-text { color: #000 !important; }
+  .q-code { background: #f4f4f4 !important; color: #000 !important; border-left: 3px solid #000 !important; }
+  .badge { border-color: #666 !important; color: #333 !important; background: #eee !important; }
+  .opt { background: #fff !important; border: 1px solid #999 !important; color: #000 !important; }
+  .opt.disabled { opacity: 1 !important; }
+  .opt.correct { border-color: #000 !important; background: #f0f0f0 !important; font-weight: bold !important; }
+  .opt.wrong { border-color: #999 !important; background: #fff !important; text-decoration: line-through !important; }
+  .opt-letter { color: #000 !important; }
+  .feedback { background: #f9f9f9 !important; border: 1px solid #ccc !important; color: #000 !important; }
+  .nav, .btn-restart, .btn-print { display: none !important; }
+  .arc-bg { stroke: #ddd !important; }
+  .arc-fill { stroke: #000 !important; }
+  .res-pct-num, .res-grade, .res-score { color: #000 !important; }
+  .res-msg, .res-card-label, .res-pct-label, .cat-name, .cat-score { color: #333 !important; }
+  .res-card-num { color: #000 !important; }
+  .res-score-card { border-color: #ccc !important; }
+  .cat-bar-wrap { background: #eee !important; }
+  .cat-bar-fill { background: #000 !important; }
+  
+  .explanation { background: #f0f4f8 !important; border: 1px solid #ccc !important; border-left: 4px solid #000 !important; color: #000 !important; }
+  .explanation strong, .explanation b { color: #000 !important; }
+  .explanation code { background: #eee !important; color: #000 !important; }
+}
 </style>
 </head>
 <body>
@@ -174,7 +295,10 @@ main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
   <div class="hdr-title">CH.1 · DS &amp; Algorithms</div>
   <div class="progress-wrap"><div class="progress-bar" id="prog"></div></div>
   <div class="hdr-counter" id="counter">1 / 50</div>
-  <div class="score-pill">Score <span class="score-num" id="scoreDisplay">0</span>/50</div>
+  <div class="scores-wrap">
+    <div class="score-pill correct-pill"><span class="score-icon">✓</span> Correct <span class="score-num green" id="correctDisplay">0</span></div>
+    <div class="score-pill wrong-pill"><span class="score-icon">✗</span> Wrong <span class="score-num red" id="wrongDisplay">0</span></div>
+  </div>
 </header>
 
 <main>
@@ -195,12 +319,32 @@ main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
       <div class="res-grade" id="resGrade">—</div>
       <div class="res-msg" id="resMsg"></div>
       <div class="res-score" id="resScore"></div>
+      <div class="res-score-cards">
+        <div class="res-score-card correct-card">
+          <div class="res-card-icon" style="color:var(--green)">✓</div>
+          <div class="res-card-num green" id="resCorrect">0</div>
+          <div class="res-card-label">Correct</div>
+        </div>
+        <div class="res-score-card wrong-card">
+          <div class="res-card-icon" style="color:var(--red)">✗</div>
+          <div class="res-card-num red" id="resWrong">0</div>
+          <div class="res-card-label">Wrong</div>
+        </div>
+        <div class="res-score-card unanswered-card">
+          <div class="res-card-icon" style="color:var(--muted)">—</div>
+          <div class="res-card-num muted" id="resUnanswered">0</div>
+          <div class="res-card-label">Skipped</div>
+        </div>
+      </div>
     </div>
     <div class="breakdown">
       <h3>Category Breakdown</h3>
       <div id="catBreakdown"></div>
     </div>
-    <button class="btn-restart" onclick="restart()">↺ RESTART QUIZ</button>
+    <div class="res-actions">
+      <button class="btn-print" onclick="window.print()">⎙ PRINT RESULTS</button>
+      <button class="btn-restart" onclick="restart()">↺ RESTART QUIZ</button>
+    </div>
   </div>
 </main>
 
@@ -209,84 +353,109 @@ const Q = [
   // ── THEORETICAL ───────────────────────────────────────────────────────
   {t:"T",
    q:"An algorithm must produce at least one _____ after execution.",
-   o:["Variable","Output","Input","Loop"],a:1},
+   o:["Variable","Output","Input","Loop"],a:1,
+   ex:"كل <strong>Algorithm</strong> لازم ينتج <strong>Output</strong> واحد على الأقل، وده من الخصائص الأساسية لأي خوارزمية إنها بتاخد <code>Input</code> وتعالجه وتطلع نتيجة (<code>Output</code>)."},
   {t:"T",
    q:"Which of the following is <strong>NOT</strong> listed as a required property that every algorithm must satisfy?",
-   o:["Input","Output","Speed","Finiteness"],a:2},
+   o:["Input","Output","Speed","Finiteness"],a:2,
+   ex:"الخصائص الأساسية لأي Algorithm هي: <strong>Input, Output, Definiteness, Finiteness, Effectiveness</strong>. الـ <strong>Speed</strong> (السرعة) ليس شرطاً أساسياً لوجود الخوارزمية، بل هو مقياس لكفاءتها (<code>Time Complexity</code>)."},
   {t:"T",
    q:"Pseudocode is best described as:",
    o:["A compiled language with strict syntax rules",
       "A generic way to describe an algorithm without specific programming language syntax",
       "Machine-level code that is directly executed by the CPU",
-      "A visual flowchart tool that replaces written description"],a:1},
+      "A visual flowchart tool that replaces written description"],a:1,
+   ex:"الـ <strong>Pseudocode</strong> هو طريقة عامة لوصف الـ Algorithm بلغة بشرية قريبة للبرمجة، ولكن من غير التزام بـ <code>syntax</code> خاص بلغة برمجة معينة زي C أو Java."},
   {t:"T",
    q:"The time complexity O(N log N) is commonly called:",
-   o:["Quadratic","Linear","N-LogN","Logarithmic"],a:2},
+   o:["Quadratic","Linear","N-LogN","Logarithmic"],a:2,
+   ex:"الـ <strong>O(N log N)</strong> بيتسمى <strong>N-LogN</strong> (أو Linearithmic). بيظهر غالباً في خوارزميات الترتيب زي <code>Merge Sort</code> و <code>Quick Sort</code>."},
   {t:"T",
    q:"According to Big-O properties, if f is O(n²) and g is O(log n), then the product f·g is:",
-   o:["O(n³)","O(n² log n)","O(n log n)","O(n²)"],a:1},
+   o:["O(n³)","O(n² log n)","O(n log n)","O(n²)"],a:1,
+   ex:"في الـ Big-O، لو ضربنا دالتين، بنضرب الـ bounds: <code>O(n²) * O(log n) = O(n² log n)</code>. دي قاعدة ضرب الـ Complexities."},
   {t:"T",
    q:"According to Big-O constant factor rule, O(7n²) simplifies to:",
-   o:["O(7n)","O(n²)","O(7)","O(n³)"],a:1},
+   o:["O(7n)","O(n²)","O(7)","O(n³)"],a:1,
+   ex:"قاعدة الـ <strong>Constant Factor</strong> في Big-O بتقول إننا بنشيل أي أرقام ثابتة بتتضرب مع الـ n، لأنها مش بتأثر على النمو الكبير. فـ <code>O(7n²)</code> بتبقى <strong>O(n²)</strong>."},
   {t:"T",
    q:"Which sorting algorithm works by repeatedly selecting the <em>minimum</em> from the unsorted portion and placing it into the sorted portion?",
-   o:["Bubble Sort","Merge Sort","Selection Sort","Quick Sort"],a:2},
+   o:["Bubble Sort","Merge Sort","Selection Sort","Quick Sort"],a:2,
+   ex:"فكرة الـ <strong>Selection Sort</strong> إنها بتبحث عن الـ <code>minimum</code> في الجزء اللي لسه مترتبش وتضعه في أول الجزء المترتب (<code>swap</code>)، وبتكرر الخطوة دي."},
   {t:"T",
    q:"The benefit of pseudocode is that it enables the programmer to focus on the algorithm without worrying about:",
-   o:["Logic errors","Syntactic details of a programming language","Memory management","Runtime exceptions"],a:1},
+   o:["Logic errors","Syntactic details of a programming language","Memory management","Runtime exceptions"],a:1,
+   ex:"الـ Pseudocode بيوفر على المبرمج التفكير في الـ <strong>Syntactic details</strong> زي الفواصل المنقوطة، نوع البيانات، والأقواس، عشان يركز على الـ <code>Logic</code> بتاع الخوارزمية نفسها."},
 
   // ── TRACING ───────────────────────────────────────────────────────────
   {t:"TR",
    q:"Trace the following algorithm with Array = [5, 2, 8, 3]. What value is returned?<pre class='q-code'>Max = A[1]\nFor I = 1 to 4\n   If A[I] > Max then Max = A[I]\nEnd For\nReturn Max</pre>",
-   o:["5","8","3","2"],a:1},
+   o:["5","8","3","2"],a:1,
+   ex:"الخوارزمية بتدور على أكبر عنصر. هنبدأ بـ <code>Max=5</code>. I=1 (5>5 F), I=2 (2>5 F), I=3 (8>5 T → Max=8), I=4 (3>8 F). في الآخر هيرجع <strong>8</strong>."},
   {t:"TR",
    q:"What is the output when N = 5?<pre class='q-code'>For I = 1 to N\n   Print(I)\nEnd For</pre>",
-   o:["1 2 3 4","1 2 3 4 5","0 1 2 3 4 5","1 2 3 4 5 6"],a:1},
+   o:["1 2 3 4","1 2 3 4 5","0 1 2 3 4 5","1 2 3 4 5 6"],a:1,
+   ex:"الـ Loop بيمتد من <code>I = 1</code> لحد <code>N = 5</code>. فهنطبع الأرقام 1، 2، 3، 4، 5. والنتيجة <strong>1 2 3 4 5</strong>."},
   {t:"TR",
    q:"Apply <strong>Selection Sort</strong> on array [4, 2, 6, 1, 3]. What is the array state after <strong>pass 1</strong> (i = 1)?",
-   o:["[1, 2, 6, 4, 3]","[1, 4, 6, 2, 3]","[2, 4, 6, 1, 3]","[1, 4, 2, 6, 3]"],a:0},
+   o:["[1, 2, 6, 4, 3]","[1, 4, 6, 2, 3]","[2, 4, 6, 1, 3]","[1, 4, 2, 6, 3]"],a:0,
+   ex:"في Pass 1 (i=1)، بنبحث عن أصغر عنصر في الـ Array كله. أصغر عنصر هو <code>1</code> (في index 4). بنعمل Swap بينه وبين <code>A[1]</code> اللي هو 4. الـ Array بقت: <strong>[1, 2, 6, 4, 3]</strong>."},
   {t:"TR",
    q:"Apply <strong>Bubble Sort</strong> on array [5, 3, 8, 4, 2]. What is the array after <strong>pass 1</strong> (i = 1, j runs from 1 to N-i)?",
-   o:["[3, 5, 4, 2, 8]","[3, 4, 5, 2, 8]","[2, 3, 5, 4, 8]","[3, 5, 8, 4, 2]"],a:0},
+   o:["[3, 5, 4, 2, 8]","[3, 4, 5, 2, 8]","[2, 3, 5, 4, 8]","[3, 5, 8, 4, 2]"],a:0,
+   ex:"في Bubble Sort، بنقارن كل عنصر باللي جواره ونبدلهم لو الأول أكبر (5و3→Swap, 5و8→No, 8و4→Swap, 8و2→Swap). بعد Pass 1، أكبر عنصر (8) بيوصل لآخر مكان: <strong>[3, 5, 4, 2, 8]</strong>."},
   {t:"TR",
    q:"Binary search on sorted array [2, 4, 6, 8, 10, 12] with N=6 and K=6 (low=1, high=6). mid = (1+6)/2 = 3. Since A[3] = 6 = K, what index is returned?",
-   o:["1","2","3","4"],a:2},
+   o:["1","2","3","4"],a:2,
+   ex:"الـ <code>mid</code> اتساوى 3، و <code>A[3] = 6</code>، والـ Key (K) برضو = 6. بما إن <code>A[mid] = K</code>، يبقى الخوارزمية وجدت العنصر وهترجع الـ index بتاعه اللي هو <strong>3</strong>."},
   {t:"TR",
    q:"Linear search for K = 7 in the array [3, 7, 1, 4, 9]. How many comparisons are made before the element is found?",
-   o:["1","2","3","4"],a:1},
+   o:["1","2","3","4"],a:1,
+   ex:"الـ Linear Search بتبدأ من أول عنصر: مقارنة 1 (3!=7)، مقارنة 2 (7==7). العنصر اتوجد من <strong>المقارنة الثانية</strong>."},
   {t:"TR",
    q:"Trace the find-maximum algorithm on Array = [10, 10, 10, 10]. What value is returned?<pre class='q-code'>Max = A[1]\nFor I = 1 to 4\n   If A[I] > Max then Max = A[I]\nEnd For\nReturn Max</pre>",
-   o:["40","0","10","4"],a:2},
+   o:["40","0","10","4"],a:2,
+   ex:"الـ Max بتتخصص في الأول بـ <code>10 (A[1])</code>. باقي العناصر كلها 10، فالشرط <code>A[I] > Max</code> مش هيتحقق أبداً (لأن 10 مش أكبر من 10). فالـ Max هتفضل <strong>10</strong>."},
   {t:"TR",
    q:"Trace this nested loop with N = 3, M = 2. What is the <strong>last value printed</strong>?<pre class='q-code'>For I = 1 to N\n   For J = 1 to M\n      Print(I * J)\n   End For\nEnd For</pre>",
-   o:["4","6","3","2"],a:1},
+   o:["4","6","3","2"],a:1,
+   ex:"آخر لفة لـ I هي <code>I=3</code>. وآخر لفة لـ J جواها هي <code>J=2</code>. فآخر حاجة هتتطبع هي <code>3 * 2 = 6</strong>."},
   {t:"TR",
    q:"In binary search, if low = 3 and high = 7, what is the value of mid?<pre class='q-code'>mid = (low + high) / 2</pre>",
-   o:["4","5","4.5","6"],a:1},
+   o:["4","5","4.5","6"],a:1,
+   ex:"بتطبيق القانون: <code>mid = (3 + 7) / 2 = 10 / 2 = 5</code>. (في الـ Pseudocode القسمة بتاعة الـ Mid بتكون Integer Division فمش هتكون 4.5)."},
   {t:"TR",
    q:"Apply <strong>Selection Sort</strong> on [7, 5, 3, 1]. What is the array state after <strong>pass 2</strong> (i = 2)?",
-   o:["[1, 5, 3, 7]","[1, 3, 5, 7]","[1, 3, 7, 5]","[3, 1, 5, 7]"],a:1},
+   o:["[1, 5, 3, 7]","[1, 3, 5, 7]","[1, 3, 7, 5]","[3, 1, 5, 7]"],a:1,
+   ex:"Pass 1: أصغر حاجة هي 1، بنبدلها مع A[1]→ [1, 5, 3, 7]. Pass 2 (i=2): بنبحث عن أصغر حاجة من باقي الـ Array، وهي 3. بنبدلها مع A[2]→ <strong>[1, 3, 5, 7]</strong>."},
   {t:"TR",
    q:"Bubble sort with flag optimization on <strong>already-sorted</strong> array [1, 2, 3, 4, 5]. How many outer loop passes are actually executed before the algorithm terminates?",
-   o:["0","1","4","5"],a:1},
+   o:["0","1","4","5"],a:1,
+   ex:"بما إن الـ Array مرتبة بالفعل، في الـ Pass الأول هيمشي على كل العناصر ومش هيحصل أي <code>Swap</code>، فالـ <code>Flag</code> هتفضل 0. الخوارزمية هتوقف بعد <strong>Pass 1 بس</strong>."},
   {t:"TR",
    q:"Linear search for K = 20 in array [5, 10, 15, 20, 25]. On which iteration is the element found?",
-   o:["3rd","4th","5th","2nd"],a:1},
+   o:["3rd","4th","5th","2nd"],a:1,
+   ex:"بنبدأ نقارن: I=1(5), I=2(10), I=3(15), I=4(20==K). العنصر اتوجد في الـ <strong>اللفة الرابعة (4th iteration)</strong>."},
   {t:"TR",
    q:"Selection sort on Array = [9, 3, 7, 1, 6], outer loop at i = 1. After the inner loop (j = 2 to 5) completes, what is the final value of imin?",
-   o:["2","3","4","5"],a:2},
+   o:["2","3","4","5"],a:2,
+   ex:"imin بتتخصص بـ 1 في الأول. الـ Inner loop بيقارن: A[2]=3 (imin=2), A[3]=7, A[4]=1 (imin=4), A[5]=6. آخر قيمة لـ imin هي <strong>4</strong> (لأن 1 هي الأصغر)."},
   {t:"TR",
    q:"What is the time complexity of the following two <em>sequential</em> (not nested) loops?<pre class='q-code'>For I = 1 to N: Print(A[I])\nFor J = 1 to N: Print(A[J])</pre>",
-   o:["O(N²)","O(2N)","O(N)","O(log N)"],a:2},
+   o:["O(N²)","O(2N)","O(N)","O(log N)"],a:2,
+   ex:"الـ Loips ورا بعض (Sequential) بيعملوا <code>N + N = 2N</code> عملية. في Big-O بنشيل الـ Constant factor، فـ 2N بتسجل كـ <strong>O(N)</strong>."},
   {t:"TR",
    q:"Binary search on [10, 20, 30, 40, 50, 60] with N=6 and K=50. After two iterations (low adjustments), which 1-based index is returned?",
-   o:["4","5","6","3"],a:1},
+   o:["4","5","6","3"],a:1,
+   ex:"Iter 1: mid=3(30<50)→low=4. Iter 2: mid=(4+6)/2=5(50=K). الخوارزمية وجدت الـ Key في الـ index <strong>5</strong>."},
   {t:"TR",
    q:"Apply Bubble Sort on array [2, 1]. How many total swaps occur across all passes?",
-   o:["0","1","2","3"],a:1},
+   o:["0","1","2","3"],a:1,
+   ex:"هنقارن 2 و 1، بما إن 2 > 1، هنعمل Swap. الـ Array تبقت [1, 2]. مفيش swaps تانية، فإجمالي الـ Swaps = <strong>1</strong>."},
   {t:"TR",
    q:"In selection sort pseudocode with N=5, when i=3, how many times does the <strong>inner loop body</strong> execute?<pre class='q-code'>for j = i+1 to N</pre>",
-   o:["3","2","4","5"],a:1},
+   o:["3","2","4","5"],a:1,
+   ex:"لما i=3، الـ j هتبدأ من 4 لحد 5. يعني جسم الـ Loop هيتنفذ لما j=4 و j=5 بس. يعني <strong>مرتين (2)</strong>."},
 
   // ── CHOOSE CORRECT CODE ───────────────────────────────────────────────
   {t:"C",
@@ -294,88 +463,113 @@ const Q = [
    o:["For I=0 to N-1; If A[I]==Key Return I; Return -1",
       "For I=1 to N; If A[I]==Key Return I; Return -1",
       "For I=1 to N; If A[I]>Key Return I; Return -1",
-      "For I=1 to N; If A[I]==Key Return I; Return 0"],a:1},
+      "For I=1 to N; If A[I]==Key Return I; Return 0"],a:1,
+   ex:"عشان ننفذ Linear Search على Array 1-based، لازم الـ Loop يمشي من 1 لـ N، ويقارن العنصر بالـ Key (<code>A[I]==Key</code>). لو لقاه يرجع الـ Index، ولو خلص ومش لقاه يرجع <strong>-1</strong> مش 0."},
   {t:"C",
    q:"In binary search, when A[mid] < Key, which update is correct?",
-   o:["high = mid − 1","low = mid + 1","low = mid","high = mid"],a:1},
+   o:["high = mid − 1","low = mid + 1","low = mid","high = mid"],a:1,
+   ex:"لو <code>A[mid] < Key</code>، يبقى العنصر اللي ندور عليه أكبر من الـ mid، فلازم ندور في النص اليمين اللي هو الـ Indices الأكبر من الـ mid. فبنحدث الـ <strong>low = mid + 1</strong>."},
   {t:"C",
    q:"Which correctly defines the <strong>outer loop</strong> boundary for Selection Sort on N elements?",
-   o:["for i = 1 to N","for i = 1 to N+1","for i = 1 to N−1","for i = 0 to N"],a:2},
+   o:["for i = 1 to N","for i = 1 to N+1","for i = 1 to N−1","for i = 0 to N"],a:2,
+   ex:"في Selection Sort، الـ Outer Loop بيمشي لحد <code>N-1</code>، لأن آخر عنصر (اللي في Index N) هيبقى مترتب تلقائياً من غير ما نحتاج نعمل عليه Loop."},
   {t:"C",
    q:"In Bubble Sort, which condition <strong>correctly</strong> triggers a swap of adjacent elements A[j] and A[j+1]?",
-   o:["if A[j] >= A[j+1]","if A[j] < A[j+1]","if A[j] > A[j+1]","if A[j] <= A[j+1]"],a:2},
+   o:["if A[j] >= A[j+1]","if A[j] < A[j+1]","if A[j] > A[j+1]","if A[j] <= A[j+1]"],a:2,
+   ex:"عشان نرتب الـ Array تصاعدياً (Ascending)، لو لقينا العنصر الأيسر <strong>أكبر من</strong> الأيمن (<code>A[j] > A[j+1]</code>) يبقى لازم نبدلهم عشان الأصغر ييجي الأول."},
   {t:"C",
    q:"Which correctly initializes the boundaries for Binary Search on a 1-indexed array of size N?",
-   o:["low = 0; high = N","low = 1; high = N","low = 0; high = N−1","low = 1; high = N+1"],a:1},
+   o:["low = 0; high = N","low = 1; high = N","low = 0; high = N−1","low = 1; high = N+1"],a:1,
+   ex:"في الـ 1-indexed Array، أول Index هو 1 وآخر Index هو N. فلازم نبدأ البحث بـ <strong>low = 1</strong> و <strong>high = N</strong>."},
   {t:"C",
    q:"In Selection Sort, the swap should occur:",
-   o:["Always, every outer iteration","Only when i ≠ imin, then swap A[i] with A[imin]","Only when A[i] < A[imin]","Only when imin > i + 1"],a:1},
+   o:["Always, every outer iteration","Only when i ≠ imin, then swap A[i] with A[imin]","Only when A[i] < A[imin]","Only when imin > i + 1"],a:1,
+   ex:"بعد ما الـ Inner Loop يخلص ويلقى الـ imin، بنعمل Swap بس لو الـ Index اتغير (<code>i ≠ imin</code>). لو الـ imin هو نفسه الـ i، يبقى العنصر أصلاً في مكانه ومش محتاج Swap."},
   {t:"C",
    q:"Where should Binary Search return −1 (key not found)?",
-   o:["Inside the while loop, after checking A[mid]","After the 'end while', before returning to caller","At the beginning, as a default","Only if low > N"],a:1},
+   o:["Inside the while loop, after checking A[mid]","After the 'end while', before returning to caller","At the beginning, as a default","Only if low > N"],a:1,
+   ex:"لو الـ Key مش موجود، الـ While Loop هيفضل يقلص الـ Range لحد ما <code>low > high</code> والـ Loop هيقف. بعد ما الـ Loop يقف (After End While)، يبقى العنصر اتوجدش فبنرجع <strong>-1</strong>."},
   {t:"C",
    q:"In Bubble Sort, the inner loop boundary is correctly written as:",
-   o:["for j = 1 to N","for j = 1 to N−1","for j = 1 to N−i","for j = i to N"],a:2},
+   o:["for j = 1 to N","for j = 1 to N−1","for j = 1 to N−i","for j = i to N"],a:2,
+   ex:"في كل Pass في Bubble Sort، أكبر عنصر بيوصل لنهايته الصحيحة. عشان كده في الـ Pass رقم i، مش محتاجين نقارن آخر i عناصر. فالـ Inner Loop بيوصل لـ <strong>N-i</strong>."},
   {t:"C",
    q:"The find-maximum algorithm initializes Max to A[1]. Why is initializing Max = 0 potentially <strong>wrong</strong>?",
    o:["0 is always less than array elements",
       "If all array elements are negative, Max would incorrectly remain 0",
       "0 is not a valid array value",
-      "The loop would run one extra time"],a:1},
+      "The loop would run one extra time"],a:1,
+   ex:"لو كل عناصر الـ Array سالبة (مثلاً [-5, -2])، وinitialized الـ Max بـ 0، الشرط <code>A[I] > 0</code> مش هيتحقق أبداً، وهيرجع 0 وهو أصلاً مش موجود في الـ Array. عشان كده لازم نخصصها بـ <strong>A[1]</strong>."},
   {t:"C",
    q:"Which expression is O(n²) according to Big-O simplification rules?",
-   o:["5n + 10","3n² + 2n + 1","n³ + n²","4n log n + 3"],a:1},
+   o:["5n + 10","3n² + 2n + 1","n³ + n²","4n log n + 3"],a:1,
+   ex:"في الـ Big-O بنشيل كل الحدود الأقل سيطرة (lower order terms) والـ Constants. الحد الأسيطر في <code>3n² + 2n + 1</code> هو n²، فالتعبير ده بينتمي لـ <strong>O(n²)</strong>."},
   {t:"C",
    q:"In binary search, when A[mid] > Key, the correct update is:",
-   o:["low = mid + 1","high = mid + 1","high = mid − 1","low = mid − 1"],a:2},
+   o:["low = mid + 1","high = mid + 1","high = mid − 1","low = mid − 1"],a:2,
+   ex:"لو <code>A[mid] > Key</code>، يبقى العنصر اللي ندور عليه أصغر من الـ mid، فلازم ندور في النص الشمال. بنحدث الـ <strong>high = mid - 1</strong> عشان نتجاهل النص اليمين."},
   {t:"C",
    q:"Which is the correct early-termination condition for the flag-optimized Bubble Sort?",
-   o:["if flag = 1 then break","if flag = 0 then break","if flag = N then break","if flag > 0 then break"],a:1},
+   o:["if flag = 1 then break","if flag = 0 then break","if flag = N then break","if flag > 0 then break"],a:1,
+   ex:"الـ Flag بتكون 0 في بداية كل Pass. لو حصل Swap بتتحول لـ 1. لو الـ Pass خلص والـ <code>flag = 0</code> يبقى ماحصلش أي Swap، يعني الـ Array مرتبة بالفعل، فبنعمل <strong>break</strong>."},
 
   // ── TRICKY TRACING ────────────────────────────────────────────────────
   {t:"TT",
    q:"Trace this <em>countdown</em> loop. What is the complete output?<pre class='q-code'>For I = 3 downto 1\n   Print(I * 2)\nEnd For</pre>",
-   o:["6  4  2","2  4  6","1  2  3","3  2  1"],a:0},
+   o:["6  4  2","2  4  6","1  2  3","3  2  1"],a:0,
+   ex:"الـ Loop بينزل من 3 لحد 1. I=3 → 3*2=6, I=2 → 2*2=4, I=1 → 1*2=2. فالـ Output هيكون <strong>6 4 2</strong>."},
   {t:"TT",
    q:"Apply Bubble Sort on [1, 3, 2, 4, 5]. Counting <strong>all passes</strong> with the flag optimization, how many total swaps occur?",
-   o:["0","1","2","3"],a:1},
+   o:["0","1","2","3"],a:1,
+   ex:"Pass 1: هنقارن 1,3 (No), 3,2 (Swap→[1,2,3,4,5]), 3,4 (No), 4,5 (No). حصل Swap واحد وبقيت مرتبة. Pass 2: مفيش أي Swaps، الـ Flag بتساوي 0، الخوارزمية بتوقف. إجمالي Swaps = <strong>1</strong>."},
   {t:"TT",
    q:"Selection Sort on [2, 7, 4, 1, 5, 6]. After <strong>pass 4</strong> (i=4) completes, what is the value of A[4]?",
-   o:["4","5","7","6"],a:1},
+   o:["4","5","7","6"],a:1,
+   ex:"P1: min=1→[1,7,4,2,5,6]. P2: min=2→[1,2,4,7,5,6]. P3: min=4 (في مكانه)→[1,2,4,7,5,6]. P4(i=4): min في الـ Range ده هو 5، بنبدله مع A[4]→ <strong>[1,2,4,5,7,6]</strong>. قيمة A[4] هي <strong>5</strong>."},
   {t:"TT",
    q:"What is the time complexity of this nested loop?<pre class='q-code'>For I = 1 to N\n   For J = 1 to N*N\n      Print(I)\n   End For\nEnd For</pre>",
-   o:["O(N²)","O(N³)","O(N⁴)","O(N log N)"],a:1},
+   o:["O(N²)","O(N³)","O(N⁴)","O(N log N)"],a:1,
+   ex:"الـ Loop الخارجي بشتغل N مرة. والـ Loop الداخلي بشتغل <code>N*N = N²</code> مرة. لما نضربهم في بعض: <code>N * N² = N³</code>. فالـ Complexity هي <strong>O(N³)</strong>."},
   {t:"TT",
    q:"Binary search on [1, 2, 3, 4, 5, 6, 7] with K=3. Tracing through: Iter1: mid=4 → A[4]=4>3 → high=3. Iter2: low=1,high=3 → mid=2 → A[2]=2<3 → low=3. Iter3: low=3,high=3 → mid=3 → A[3]=3=K. How many total iterations?",
-   o:["1","2","3","4"],a:2},
+   o:["1","2","3","4"],a:2,
+   ex:"بتتبع الخطوات اللي في السؤال: التكرار الأول (mid=4)، التكرار التاني (mid=2)، التكرار التالت (mid=3 ولقينا العنصر). يبقى إجمالي الـ Iterations = <strong>3</strong>."},
   {t:"TT",
    q:"Apply Big-O simplification to: O(an² + bn³ + cn). What is the correct simplified form?",
-   o:["O(n)","O(n²)","O(n³)","O(cn)"],a:2},
+   o:["O(n)","O(n²)","O(n³)","O(cn)"],a:2,
+   ex:"في الـ Big-O بنجيب أكبر حد (Dominant term) ونشيل الـ Constants. الـ <code>n³</code> بتنمو أسرع من n² و n. فالـ Simplification الصحيح هو <strong>O(n³)</strong>."},
   {t:"TT",
    q:"Apply Bubble Sort on array [3, 3, 3, 3]. How many total swaps occur?",
-   o:["0","3","6","9"],a:0},
+   o:["0","3","6","9"],a:0,
+   ex:"بما إن كل العناصر متساوية، الشرط <code>A[j] > A[j+1]</code> مش هيتحقق أبداً (لأن 3 مش أكبر من 3). فمفيش أي Swaps هتحصل، والإجمالي = <strong>0</strong>."},
   {t:"TT",
    q:"In Selection Sort, when the inner loop finishes and imin equals i (the minimum is already in position), what happens?",
-   o:["A[i] is swapped with itself","No swap occurs (the if(i ≠ imin) check prevents it)","The algorithm restarts that pass","imin is reset to 1"],a:1},
+   o:["A[i] is swapped with itself","No swap occurs (the if(i ≠ imin) check prevents it)","The algorithm restarts that pass","imin is reset to 1"],a:1,
+   ex:"الـ Code بتاع الـ Selection Sort بيحتوي على شرط <code>if (i != imin)</code> قبل الـ Swap. لو الـ imin ساوي الـ i، يبقى العنصر في مكانه الصح، والشرط مش هيتحقق، فـ <strong>مفيش Swap هيحصل</strong>."},
   {t:"TT",
    q:"Trace this while loop. What value does Print output?<pre class='q-code'>x = 1\nWhile x < 10\n   x = x * 2\nEnd While\nPrint(x)</pre>",
-   o:["8","10","16","12"],a:2},
+   o:["8","10","16","12"],a:2,
+   ex:"x=1→(1<10)→x=2. x=2→(2<10)→x=4. x=4→(4<10)→x=8. x=8→(8<10)→x=16. x=16→(16<10 False)→الـ Loop بيقف. آخر قيمة هتتطبع هي <strong>16</strong>."},
   {t:"TT",
    q:"Binary search for K=99 (not in array) on [10, 20, 30, 40, 50] with N=5. How many while-loop iterations execute before returning −1?",
-   o:["3","4","5","2"],a:0},
+   o:["3","4","5","2"],a:0,
+   ex:"I1: low=1,high=5,mid=3(30<99)→low=4. I2: low=4,high=5,mid=4(40<99)→low=5. I3: low=5,high=5,mid=5(50<99)→low=6. الآن low>high، الـ Loop يقف ويرجع -1. إجمالي <strong>3 iterations</strong>."},
   {t:"TT",
    q:"Apply Bubble Sort on the <em>reverse-sorted</em> array [5, 4, 3, 2, 1]. How many total swaps occur across <strong>all</strong> passes?",
-   o:["6","8","10","5"],a:2},
+   o:["6","8","10","5"],a:2,
+   ex:"الـ Array دي محتاجة Swap عند كل مقارنة في Pass 1 (4 swaps)، Pass 2 (3 swaps)، Pass 3 (2 swaps)، Pass 4 (1 swap). الإجمالي: 4 + 3 + 2 + 1 = <strong>10 swaps</strong>."},
   {t:"TT",
    q:"What is the time complexity of finding the <strong>maximum element</strong> in an unsorted array of N elements?",
-   o:["O(1)","O(log N)","O(N)","O(N²)"],a:2},
+   o:["O(1)","O(log N)","O(N)","O(N²)"],a:2,
+   ex:"عشان تلاقي أكبر عنصر في Array مش مرتبة، لازم تشوف كل عنصر فيها مرة على الأقل عشان تتأكد إن مفيش أكبر منه. فلازم تعمل Loop من أول لآخر عنصر، وده بياخد <strong>O(N)</strong>."},
   {t:"TT",
    q:"Simplify: O(2ⁿ + n³ + n log n). Which is the correct Big-O class?",
-   o:["O(n³)","O(n log n)","O(2ⁿ)","O(n)"],a:2},
+   o:["O(n³)","O(n log n)","O(2ⁿ)","O(n)"],a:2,
+   ex:"الدالة الأسية <code>2ⁿ</code> بتنمو بسرعة أكبر بكثير من أي دوال كثير الحدود (Polynomials) زي n³. ففي الـ Big-O دايماً بنختار الدالة اللي بتنمو أسرع، فالإجابة هي <strong>O(2ⁿ)</strong>."},
 ];
 
 // ── STATE ──────────────────────────────────────────────────────────────
-let cur = 0, answers = new Array(Q.length).fill(-1), score = 0;
+let cur = 0, answers = new Array(Q.length).fill(-1), score = 0, wrongCount = 0;
 
 // ── TYPE CONFIG ────────────────────────────────────────────────────────
 const TYPE = {
@@ -384,6 +578,12 @@ const TYPE = {
   C:  {label:"Choose Code",   cls:"badge-C"},
   TT: {label:"Tricky Trace",  cls:"badge-TT"},
 };
+
+// ── UPDATE SCORE DISPLAY ───────────────────────────────────────────────
+function updateScoreDisplay(){
+  document.getElementById('correctDisplay').textContent = score;
+  document.getElementById('wrongDisplay').textContent = wrongCount;
+}
 
 // ── RENDER QUESTION ────────────────────────────────────────────────────
 function render(){
@@ -397,7 +597,7 @@ function render(){
 
   document.getElementById('prog').style.width = ((cur+1)/Q.length*100)+'%';
   document.getElementById('counter').textContent = `${cur+1} / ${Q.length}`;
-  document.getElementById('scoreDisplay').textContent = score;
+  updateScoreDisplay();
 
   let optsHtml = '';
   const letters = ['A','B','C','D'];
@@ -417,13 +617,21 @@ function render(){
       `<span class="opt-letter">${letters[i]}</span>${optContent}</button>`;
   });
 
-  const feedbackHtml = answered
-    ? `<div class="feedback ${userAns===q.a?'correct':'wrong'}" style="display:block">
-        ${userAns===q.a
-          ? '✓ Correct!'
-          : `✗ Incorrect. The correct answer is <strong>${letters[q.a]}. ${q.o[q.a]}</strong>`}
-       </div>`
-    : `<div class="feedback"></div>`;
+  let feedbackAndExplain = '';
+  if(answered) {
+    const isCorrect = userAns===q.a;
+    feedbackAndExplain = `
+      <div class="feedback ${isCorrect?'correct':'wrong'}" style="display:block">
+        ${isCorrect ? '✓ Correct!' : `✗ Incorrect. The correct answer is <strong>${letters[q.a]}. ${q.o[q.a]}</strong>`}
+      </div>
+      <div class="explanation">
+        <span class="ex-title">💡 شرح الإجابة:</span>
+        ${q.ex}
+      </div>
+    `;
+  } else {
+    feedbackAndExplain = '<div class="feedback"></div>';
+  }
 
   qz.innerHTML = `
     <div class="q-card">
@@ -433,7 +641,7 @@ function render(){
       </div>
       <div class="q-text">${q.q}</div>
       <div class="options">${optsHtml}</div>
-      ${feedbackHtml}
+      ${feedbackAndExplain}
       <div class="nav">
         <button class="btn btn-ghost" onclick="prev()" ${cur===0?'disabled':''}>← Previous</button>
         ${cur===Q.length-1
@@ -448,7 +656,8 @@ function pick(idx){
   if(answers[cur]!==-1) return;
   answers[cur]=idx;
   if(idx===Q[cur].a) score++;
-  document.getElementById('scoreDisplay').textContent=score;
+  else wrongCount++;
+  updateScoreDisplay();
   render();
 }
 function next(){ if(cur<Q.length-1){cur++;render();} }
@@ -461,8 +670,14 @@ function showResults(){
   r.style.display='block';
 
   const pct=Math.round(score/Q.length*100);
+  const unanswered = Q.length - score - wrongCount;
   document.getElementById('resPct').textContent=pct+'%';
   document.getElementById('resScore').textContent=`${score} / ${Q.length} correct`;
+
+  // correct / wrong / unanswered cards
+  document.getElementById('resCorrect').textContent = score;
+  document.getElementById('resWrong').textContent = wrongCount;
+  document.getElementById('resUnanswered').textContent = unanswered;
 
   // grade
   let grade,msg,color;
@@ -506,7 +721,7 @@ function showResults(){
 }
 
 function restart(){
-  cur=0; answers=new Array(Q.length).fill(-1); score=0;
+  cur=0; answers=new Array(Q.length).fill(-1); score=0; wrongCount=0;
   document.getElementById('results').style.display='none';
   render();
 }
